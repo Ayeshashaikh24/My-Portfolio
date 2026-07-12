@@ -9,7 +9,7 @@ const Experience = () => {
       company: 'SIEC Education Pvt. Ltd',
       duration: '01/2024 – Present',
       location: 'Gurgaon, India',
-      tags: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'MongoDB', 'JWT Auth', 'RBAC', 'Razorpay', 'Zoom API', 'Material UI', 'Tailwind CSS', 'AWS S3', 'CSS'],
+      tags: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'MongoDB', 'JWT Auth', 'RBAC', 'Razorpay', 'Zoom API', 'Material UI', 'Tailwind CSS', 'AWS S3'],
       achievements: [
         'Developed and maintained full-stack web applications using React.js, Node.js, Express.js, and MySQL.',
         'Built responsive and reusable frontend components using React.js, Material UI, and Tailwind CSS.',
