@@ -9,7 +9,7 @@ const Experience = () => {
       company: 'SIEC Education Pvt. Ltd',
       duration: '01/2024 – Present',
       location: 'Gurgaon, India',
-      tags: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'MongoDB', 'JWT Auth', 'RBAC', 'Razorpay', 'Zoom API', 'Material UI', 'Tailwind CSS', 'AWS S3'],
+      tags: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'MongoDB', 'JWT Auth', 'RBAC', 'Razorpay', 'Zoom API', 'Material UI', 'Tailwind CSS', 'AWS S3', 'CSS'],
       achievements: [
         'Developed and maintained full-stack web applications using React.js, Node.js, Express.js, and MySQL.',
         'Built responsive and reusable frontend components using React.js, Material UI, and Tailwind CSS.',
@@ -43,7 +43,7 @@ const Experience = () => {
       <div className="absolute top-1/2 left-0 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
@@ -57,7 +57,7 @@ const Experience = () => {
         {/* Timeline Structure */}
         <div className="relative border-l border-slate-200 dark:border-slate-800 ml-4 md:ml-8 space-y-12">
           {experiences.map((exp, idx) => (
-            <motion.div 
+            <motion.div
               key={idx}
               className="relative pl-8 md:pl-12 group"
               initial={{ opacity: 0, x: -20 }}
@@ -72,7 +72,7 @@ const Experience = () => {
 
               {/* Experience Card */}
               <div className="bg-white dark:bg-slate-950/40 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-slate-350 dark:hover:border-slate-700/80 transition-all duration-300 shadow-xl relative">
-                
+
                 {/* Meta details */}
                 <div className="flex flex-wrap justify-between items-start gap-4 mb-4">
                   <div>
@@ -83,7 +83,7 @@ const Experience = () => {
                       {exp.company}
                     </h4>
                   </div>
-                  
+
                   <div className="flex flex-col sm:items-end text-sm text-slate-500 dark:text-slate-400 gap-1 font-mono">
                     <span className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-1 rounded-full text-xs text-indigo-600 dark:text-indigo-300 font-semibold">
                       <Calendar size={12} />
@@ -109,7 +109,7 @@ const Experience = () => {
                 {/* Tech tags used in this role */}
                 <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-200 dark:border-slate-800/60">
                   {exp.tags.map((tag) => (
-                    <span 
+                    <span
                       key={tag}
                       className="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/80 text-slate-650 dark:text-slate-400 hover:text-indigo-650 dark:hover:text-white transition-colors"
                     >
