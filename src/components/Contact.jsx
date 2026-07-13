@@ -20,7 +20,7 @@ const Contact = () => {
     // Form data preparation for Web3Forms API
     const formDataObj = new FormData();
     // Paste your Web3Forms access key here:
-    formDataObj.append("access_key", "YOUR_ACCESS_KEY_HERE"); 
+    formDataObj.append("access_key", "6051ede4-6e63-430e-89f9-5e6182865eec");
     formDataObj.append("name", formData.name);
     formDataObj.append("email", formData.email);
     formDataObj.append("message", formData.message);
@@ -30,9 +30,9 @@ const Contact = () => {
         method: "POST",
         body: formDataObj
       });
-      
+
       const data = await response.json();
-      
+
       if (data.success) {
         setSubmitStatus('success');
         setFormData({ name: '', email: '', message: '' });
@@ -60,7 +60,7 @@ const Contact = () => {
       <div className="absolute bottom-[-100px] left-[10%] w-[500px] h-[500px] bg-indigo-600/5 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
@@ -72,10 +72,10 @@ const Contact = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          
+
           {/* Left Column: Contact Cards + Academic Info */}
           <div className="lg:col-span-5 space-y-6">
-            
+
             {/* Quick Contact Cards */}
             <div className="bg-white dark:bg-slate-950/40 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4 shadow-xl">
               <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">Contact Info</h3>
@@ -142,7 +142,7 @@ const Contact = () => {
           <div className="lg:col-span-7">
             <div className="bg-white dark:bg-slate-950/40 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl relative">
               <h3 className="text-xl font-bold text-slate-950 dark:text-slate-100 mb-6">Send A Message</h3>
-              
+
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <label htmlFor="name" className="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-2">
@@ -215,7 +215,7 @@ const Contact = () => {
 
               {/* Status messages */}
               {submitStatus === 'success' && (
-                <motion.div 
+                <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="absolute inset-0 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md rounded-2xl flex flex-col items-center justify-center p-6 text-center z-10 border border-slate-200 dark:border-slate-800"
