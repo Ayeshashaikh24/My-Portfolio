@@ -12,17 +12,40 @@ const Contact = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate API call
-    setTimeout(() => {
+    setSubmitStatus(null);
+
+    // Form data preparation for Web3Forms API
+    const formDataObj = new FormData();
+    // Paste your Web3Forms access key here:
+    formDataObj.append("access_key", "YOUR_ACCESS_KEY_HERE"); 
+    formDataObj.append("name", formData.name);
+    formDataObj.append("email", formData.email);
+    formDataObj.append("message", formData.message);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formDataObj
+      });
+      
+      const data = await response.json();
+      
+      if (data.success) {
+        setSubmitStatus('success');
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        setSubmitStatus('error');
+      }
+    } catch (error) {
+      setSubmitStatus('error');
+    } finally {
       setIsSubmitting(false);
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', message: '' });
-      // Reset success status after a delay
+      // Clear status indicator after 5 seconds
       setTimeout(() => setSubmitStatus(null), 5000);
-    }, 1500);
+    }
   };
 
   const contactDetails = [
@@ -183,6 +206,11 @@ const Contact = () => {
                     </>
                   )}
                 </button>
+                {submitStatus === 'error' && (
+                  <p className="text-red-500 text-xs font-semibold text-center mt-3 animate-pulse">
+                    Oops! Failed to send message. Please verify your connection and try again.
+                  </p>
+                )}
               </form>
 
               {/* Status messages */}
