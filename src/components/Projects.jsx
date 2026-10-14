@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Layers, Kanban, ShoppingBag, Film, Sparkles, Activity } from 'lucide-react';
+import { ExternalLink, Layers, Kanban, ShoppingBag, Film, Sparkles, Activity, Building2 } from 'lucide-react';
 
 const Projects = () => {
   const [filter, setFilter] = useState('all');
@@ -20,6 +20,22 @@ const Projects = () => {
         'Developed and integrated REST APIs for audit management and workflow automation.',
         'Implemented RBAC, approval workflows, escalation management, inventory management, KYC modules, bulk Excel upload, and export functionality.',
         'Managed frontend-backend integration for secure and scalable enterprise workflows.'
+      ]
+    },
+    {
+      id: 'mcf-municipal',
+      title: 'MCF – Municipal Management & Inventory Platform',
+      category: 'fullstack',
+      duration: 'Present',
+      icon: <Building2 size={24} className="text-emerald-600 dark:text-emerald-400" />,
+      description: 'An enterprise municipal management platform covering RWA, park & community hall bookings, purchase management, stock inventory, and fleet management dashboards.',
+      tech: ['React.js', 'JavaScript', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL', 'REST APIs'],
+      details: [
+        'Developed and enhanced the RWA module, including park management, community hall bookings, payment integration, and document management.',
+        'Worked on the Purchase & Central Store module, implementing purchase management, stock requests, inventory tracking, UOM integration, and master data management.',
+        'Developed Vehicle Inventory Management features for vehicle records, assignment tracking, and fleet management dashboards.',
+        'Integrated REST APIs to enable seamless communication between frontend and backend services.',
+        'Built responsive UI components and dashboards to improve data visibility and operational efficiency.'
       ]
     },
     {
@@ -88,13 +104,24 @@ const Projects = () => {
     : projects.filter(p => p.category === filter);
 
   return (
-    <section id="projects" className="py-24 bg-slate-50/50 dark:bg-slate-900/30 border-y border-slate-200 dark:border-slate-900/60 relative">
-      <div className="absolute top-10 right-0 w-96 h-96 bg-teal-500/5 rounded-full blur-3xl pointer-events-none"></div>
+    <section id="projects" className="py-24 bg-slate-50/50 dark:bg-slate-900/30 border-y border-slate-200 dark:border-slate-900/60 relative overflow-hidden">
+      {/* Animated orb */}
+      <motion.div
+        style={{ position: 'absolute', top: 40, right: 0, width: 384, height: 384, borderRadius: '50%', background: 'rgba(20,184,166,0.05)', filter: 'blur(60px)', pointerEvents: 'none', zIndex: 0 }}
+        animate={{ x: [0, -30, 0], scale: [1, 1.2, 1] }}
+        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        <motion.div
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.7, type: 'spring', stiffness: 80 }}
+        >
           <div className="max-w-2xl">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
               Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-teal-500 dark:from-indigo-400 dark:to-teal-400">Projects Portfolio</span>
@@ -106,38 +133,23 @@ const Projects = () => {
 
           {/* Filters */}
           <div className="flex gap-2 p-1 bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl self-start md:self-auto shadow-sm dark:shadow-none">
-            <button
-              onClick={() => setFilter('all')}
-              className={`px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                filter === 'all'
-                  ? 'bg-indigo-650 dark:bg-indigo-600 text-white shadow-md'
-                  : 'text-slate-605 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-slate-200'
-              }`}
-            >
-              All
-            </button>
-            <button
-              onClick={() => setFilter('fullstack')}
-              className={`px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                filter === 'fullstack'
-                  ? 'bg-indigo-650 dark:bg-indigo-600 text-white shadow-md'
-                  : 'text-slate-605 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-slate-200'
-              }`}
-            >
-              Full Stack
-            </button>
-            <button
-              onClick={() => setFilter('frontend')}
-              className={`px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                filter === 'frontend'
-                  ? 'bg-indigo-650 dark:bg-indigo-600 text-white shadow-md'
-                  : 'text-slate-605 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-slate-200'
-              }`}
-            >
-              Frontend Apps
-            </button>
+            {['all', 'fullstack', 'frontend'].map((f) => (
+              <motion.button
+                key={f}
+                onClick={() => setFilter(f)}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className={`px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+                  filter === f
+                    ? 'bg-indigo-650 dark:bg-indigo-600 text-white shadow-md'
+                    : 'text-slate-605 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-slate-200'
+                }`}
+              >
+                {f === 'all' ? 'All' : f === 'fullstack' ? 'Full Stack' : 'Frontend Apps'}
+              </motion.button>
+            ))}
           </div>
-        </div>
+        </motion.div>
 
         {/* Project Card Grid */}
         <motion.div 

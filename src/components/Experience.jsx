@@ -6,6 +6,19 @@ const Experience = () => {
   const experiences = [
     {
       role: 'Full Stack Developer',
+      company: 'Austere Systems Private Limited',
+      duration: '03/2026 – Present',
+      location: 'India',
+      tags: ['React.js', 'JavaScript', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL', 'REST APIs'],
+      achievements: [
+        'Developed and enhanced the Protiviti Audit Application, including dashboards, audit scheduling, resource planning, and role-based access control.',
+        'Enhanced the Purchase & Store Management System with inventory management, stock requests, UOM integration, and master data management.',
+        'Developed RWA module features, including park management, hall bookings, payment integration, and REST API integration.',
+        'Worked with React.js, JavaScript, Tailwind CSS, Python, FastAPI, and PostgreSQL for frontend and backend development.'
+      ]
+    },
+    {
+      role: 'Full Stack Developer',
       company: 'SIEC Education Pvt. Ltd',
       duration: '01/2024 – Present',
       location: 'Gurgaon, India',
@@ -60,18 +73,28 @@ const Experience = () => {
             <motion.div
               key={idx}
               className="relative pl-8 md:pl-12 group"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 0.6, delay: idx * 0.15 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.7, delay: idx * 0.12, type: 'spring', stiffness: 70 }}
             >
-              {/* Timeline Indicator Node */}
+              {/* Timeline Indicator Node - pulsing ring */}
               <div className="absolute left-[-17px] top-1.5 flex items-center justify-center w-8 h-8 rounded-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-md group-hover:border-indigo-500 transition-colors duration-300">
+                <motion.div
+                  className="absolute w-8 h-8 rounded-full border-2 border-indigo-500/30"
+                  animate={{ scale: [1, 1.6, 1], opacity: [0.6, 0, 0.6] }}
+                  transition={{ duration: 2, repeat: Infinity, delay: idx * 0.5 }}
+                />
                 <Briefcase size={14} className="text-indigo-650 dark:text-indigo-400 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors" />
               </div>
 
               {/* Experience Card */}
-              <div className="bg-white dark:bg-slate-950/40 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-slate-350 dark:hover:border-slate-700/80 transition-all duration-300 shadow-xl relative">
+              <motion.div
+                className="bg-white dark:bg-slate-950/40 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 transition-all duration-300 shadow-xl relative overflow-hidden"
+                whileHover={{ y: -4, boxShadow: '0 20px 40px -12px rgba(99,102,241,0.2)', borderColor: 'rgba(99,102,241,0.3)' }}
+              >
+                {/* Shimmer corner accent */}
+                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-indigo-500/10 to-transparent pointer-events-none group-hover:scale-150 transition-transform duration-500" />
 
                 {/* Meta details */}
                 <div className="flex flex-wrap justify-between items-start gap-4 mb-4">
@@ -85,10 +108,13 @@ const Experience = () => {
                   </div>
 
                   <div className="flex flex-col sm:items-end text-sm text-slate-500 dark:text-slate-400 gap-1 font-mono">
-                    <span className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-1 rounded-full text-xs text-indigo-600 dark:text-indigo-300 font-semibold">
+                    <motion.span
+                      className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-1 rounded-full text-xs text-indigo-600 dark:text-indigo-300 font-semibold"
+                      whileHover={{ scale: 1.05 }}
+                    >
                       <Calendar size={12} />
                       {exp.duration}
-                    </span>
+                    </motion.span>
                     <span className="flex items-center gap-1.5 text-xs text-slate-550 dark:text-slate-500 mt-1 md:mt-0">
                       <MapPin size={12} />
                       {exp.location}
@@ -96,29 +122,43 @@ const Experience = () => {
                   </div>
                 </div>
 
-                {/* Achievements List */}
+                {/* Achievements — staggered reveal */}
                 <ul className="space-y-3 mb-6">
                   {exp.achievements.map((ach, aIdx) => (
-                    <li key={aIdx} className="flex items-start gap-3 text-slate-700 dark:text-slate-300 text-sm leading-relaxed">
-                      <CheckCircle size={16} className="text-teal-600 dark:text-teal-500 mt-0.5 flex-shrink-0" />
+                    <motion.li
+                      key={aIdx}
+                      className="flex items-start gap-3 text-slate-700 dark:text-slate-300 text-sm leading-relaxed"
+                      initial={{ opacity: 0, x: -15 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: idx * 0.1 + aIdx * 0.07, duration: 0.4 }}
+                    >
+                      <motion.span whileHover={{ scale: 1.2 }} className="flex-shrink-0 mt-0.5">
+                        <CheckCircle size={16} className="text-teal-600 dark:text-teal-500" />
+                      </motion.span>
                       <span>{ach}</span>
-                    </li>
+                    </motion.li>
                   ))}
                 </ul>
 
-                {/* Tech tags used in this role */}
+                {/* Tech tags */}
                 <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-200 dark:border-slate-800/60">
-                  {exp.tags.map((tag) => (
-                    <span
+                  {exp.tags.map((tag, tIdx) => (
+                    <motion.span
                       key={tag}
-                      className="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/80 text-slate-650 dark:text-slate-400 hover:text-indigo-650 dark:hover:text-white transition-colors"
+                      className="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/80 text-slate-650 dark:text-slate-400 hover:text-indigo-650 dark:hover:text-white transition-colors cursor-default"
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: idx * 0.05 + tIdx * 0.04 }}
+                      whileHover={{ scale: 1.1, borderColor: '#6366f1' }}
                     >
                       {tag}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
 
-              </div>
+              </motion.div>
             </motion.div>
           ))}
         </div>

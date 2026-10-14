@@ -78,18 +78,30 @@ const SkillsDashboard = () => {
   ];
 
   return (
-    <section id="skills" className="py-24 bg-slate-50/50 dark:bg-slate-900/30 border-y border-slate-200 dark:border-slate-900 relative">
+    <section id="skills" className="py-24 bg-slate-50/50 dark:bg-slate-900/30 border-y border-slate-200 dark:border-slate-900 relative overflow-hidden">
+      {/* Animated background orb */}
+      <motion.div
+        style={{ position: 'absolute', top: -80, right: -80, width: 320, height: 320, borderRadius: '50%', background: 'radial-gradient(circle, rgba(99,102,241,0.12), transparent 70%)', filter: 'blur(60px)', pointerEvents: 'none', zIndex: 0 }}
+        animate={{ scale: [1, 1.3, 1], x: [0, 30, 0] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <motion.div
+          className="text-center max-w-3xl mx-auto mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.7, type: 'spring', stiffness: 80 }}
+        >
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
-            Professional <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-teal-500 dark:from-indigo-400 dark:to-teal-400">Skills & Expertise</span>
+            Professional <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-teal-500 dark:from-indigo-400 dark:to-teal-400">Skills &amp; Expertise</span>
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
             A visual mapping of my technical competencies and software engineering practices.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
@@ -181,6 +193,7 @@ const SkillsDashboard = () => {
       </div>
     </section>
   );
+
 };
 
 export default SkillsDashboard;
